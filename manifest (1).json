@@ -1,0 +1,31 @@
+{
+  "background_color": "#ffffff",
+  "description": "TradePro is a simulated paper trading practice app.",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "TradePro - Paper Trading",
+  "orientation": "portrait",
+  "scope": "/",
+  "short_name": "TradePro",
+  "start_url": "/TradePro/",
+  "theme_color": "#101827",
+  "icons": [
+    {
+      "src": "https://preetilata555-ctrl.github.io/TradePro/icons/icon-192.png",
+      "type": "image/png",
+      "isSquare": false,
+      "isPng": true,
+      "isWebp": false,
+      "isJpg": false,
+      "width": 0,
+      "is512x512": false,
+      "is256x256": false,
+      "is192x192": false
+    }
+  ],
+  "id": "/TradePro/",
+  "lang": "en",
+  "categories": [
+    "finance"
+  ]
+}
