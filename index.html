@@ -1,0 +1,653 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TradePro - Paper Trading</title>
+    <meta name="theme-color" content="#101827">
+    <meta name="description" content="TradePro is a simulated paper trading practice app.">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icons/icon-192.png" type="image/png">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ================= AUTHENTICATION ================= -->
+
+<div id="authPage">
+
+    <div class="auth-container">
+
+        <h1>TRADE<span>PRO</span></h1>
+        <p>Professional Paper Trading Simulator</p>
+
+        <form id="loginForm" onsubmit="login(); return false;">
+
+            <h2>Login</h2>
+
+            <input
+                type="text"
+                id="loginUsername"
+                placeholder="Username"
+                required
+            >
+
+            <input
+                type="password"
+                id="loginPassword"
+                placeholder="Password"
+                required
+            >
+
+            <button type="submit">LOGIN</button>
+
+            <p>
+                Don't have an account?
+                <a href="#" onclick="showAuth('signup'); return false;">
+                    Sign Up
+                </a>
+            </p>
+
+        </form>
+
+        <form id="signupForm"
+              style="display:none;"
+              onsubmit="signup(); return false;">
+
+            <h2>Create Account</h2>
+
+            <input
+                type="text"
+                id="signupUsername"
+                placeholder="Choose Username"
+                required
+            >
+
+            <input
+                type="password"
+                id="signupPassword"
+                placeholder="Choose Password"
+                required
+            >
+
+            <button type="submit">CREATE ACCOUNT</button>
+
+            <p>
+                Already registered?
+                <a href="#" onclick="showAuth('login'); return false;">
+                    Login
+                </a>
+            </p>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- ================= MAIN APPLICATION ================= -->
+
+<div id="appPage" style="display:none;">
+
+    <!-- HEADER -->
+
+    <header class="app-header">
+
+        <div class="logo">
+            TRADE<span>PRO</span>
+        </div>
+
+        <div class="header-right">
+
+            <span id="usernameDisplay"></span>
+
+            <span id="balance">₹100,000.00</span>
+
+            <button onclick="logout()">LOGOUT</button>
+
+        </div>
+
+    </header>
+
+
+    <!-- DESKTOP NAVIGATION -->
+
+    <nav class="main-navigation">
+
+        <button onclick="showSection('home')">Dashboard</button>
+
+        <button onclick="showSection('explore')">Explore</button>
+
+        <button onclick="showSection('marketWatchSection')">Market Watch</button>
+
+        <button onclick="showSection('chartSection')">Charts</button>
+
+        <button onclick="showSection('trading')">Trading</button>
+
+        <button onclick="showSection('portfolioSection')">Portfolio</button>
+
+        <button onclick="showSection('watchlistSection')">Watchlist</button>
+
+        <button onclick="showSection('openOrdersSection')">Open Orders</button>
+
+        <button onclick="showSection('orders')">Order History</button>
+
+        <button onclick="showSection('analytics')">Analytics</button>
+
+    </nav>
+
+
+    <!-- ================= DASHBOARD ================= -->
+
+    <section id="home" class="section">
+
+        <h2>Dashboard</h2>
+
+        <div class="dashboard-grid">
+
+            <div class="stock-card">
+                <h3>Total Investment</h3>
+                <h2 id="totalInvestment">₹0.00</h2>
+            </div>
+
+            <div class="stock-card">
+                <h3>Current Value</h3>
+                <h2 id="currentValue">₹0.00</h2>
+            </div>
+
+            <div class="stock-card">
+                <h3>Realised P&L</h3>
+                <h2 id="realisedPnL">₹0.00</h2>
+            </div>
+
+            <div class="stock-card">
+                <h3>Unrealised P&L</h3>
+                <h2 id="unrealisedPnL">₹0.00</h2>
+            </div>
+
+        </div>
+
+        <h3>Market Indices</h3>
+
+        <div class="dashboard-grid">
+
+            <div class="stock-card">
+                <h3>NIFTY 50</h3>
+                <h2 id="niftyValue">₹25,000.00</h2>
+                <p id="niftyChange">0.00%</p>
+            </div>
+
+            <div class="stock-card">
+                <h3>SENSEX</h3>
+                <h2 id="sensexValue">₹82,000.00</h2>
+                <p id="sensexChange">0.00%</p>
+            </div>
+
+        </div>
+
+        <h3>Stocks</h3>
+
+        <div id="stockList"></div>
+
+    </section>
+
+
+    <!-- ================= EXPLORE ================= -->
+
+    <section id="explore" class="section" style="display:none;">
+
+        <h2>Explore Stocks</h2>
+
+        <input
+            type="search"
+            id="stockSearch"
+            placeholder="Search stocks..."
+            oninput="searchStocks()"
+        >
+
+        <div id="exploreStockList">
+
+            <div class="stock-card">
+                <h3>RELIANCE</h3>
+                <p>Reliance Industries</p>
+                <button onclick="selectStock('RELIANCE'); showSection('chartSection');">
+                    VIEW
+                </button>
+            </div>
+
+            <div class="stock-card">
+                <h3>TCS</h3>
+                <p>Tata Consultancy Services</p>
+                <button onclick="selectStock('TCS'); showSection('chartSection');">
+                    VIEW
+                </button>
+            </div>
+
+            <div class="stock-card">
+                <h3>INFY</h3>
+                <p>Infosys Limited</p>
+                <button onclick="selectStock('INFY'); showSection('chartSection');">
+                    VIEW
+                </button>
+            </div>
+
+            <div class="stock-card">
+                <h3>HDFCBANK</h3>
+                <p>HDFC Bank</p>
+                <button onclick="selectStock('HDFCBANK'); showSection('chartSection');">
+                    VIEW
+                </button>
+            </div>
+
+            <div class="stock-card">
+                <h3>ICICIBANK</h3>
+                <p>ICICI Bank</p>
+                <button onclick="selectStock('ICICIBANK'); showSection('chartSection');">
+                    VIEW
+                </button>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= MARKET WATCH ================= -->
+
+    <section id="marketWatchSection" class="section" style="display:none;">
+
+        <h2>Market Watch</h2>
+
+        <div class="stock-card">
+
+            <h3>NIFTY 50</h3>
+            <h2 id="niftyValueMarket">₹25,000.00</h2>
+            <p id="niftyChangeMarket">0.00%</p>
+
+        </div>
+
+        <div class="stock-card">
+
+            <h3>SENSEX</h3>
+            <h2 id="sensexValueMarket">₹82,000.00</h2>
+            <p id="sensexChangeMarket">0.00%</p>
+
+        </div>
+
+        <input
+            type="search"
+            id="marketSearchInput"
+            placeholder="Search market..."
+            oninput="marketSearch(this.value)"
+        >
+
+        <h3>All Stocks</h3>
+
+        <div id="advancedMarketList"></div>
+
+        <h3>Top Gainers</h3>
+
+        <div id="topGainers"></div>
+
+        <h3>Top Losers</h3>
+
+        <div id="topLosers"></div>
+
+    </section>
+
+
+    <!-- ================= CHARTS ================= -->
+
+    <section id="chartSection" class="section" style="display:none;">
+
+        <h2>Advanced Charts</h2>
+
+        <div class="stock-card">
+
+            <h3 id="chartSymbol">RELIANCE</h3>
+
+            <h2 id="chartPrice">₹0.00</h2>
+
+            <select id="chartType">
+                <option value="candlestick">Candlestick</option>
+                <option value="line">Line Chart</option>
+            </select>
+
+            <div class="chart-controls">
+
+                <button onclick="changeChart('1D')">1D</button>
+                <button onclick="changeChart('1W')">1W</button>
+                <button onclick="changeChart('1M')">1M</button>
+                <button onclick="changeChart('3M')">3M</button>
+                <button onclick="changeChart('1Y')">1Y</button>
+
+            </div>
+
+            <div class="chart-container">
+                <canvas id="stockChart"></canvas>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= TRADING ================= -->
+
+    <section id="trading" class="section" style="display:none;">
+
+        <h2>Paper Trading</h2>
+
+        <div class="stock-card">
+
+            <label for="exchange">Exchange</label>
+
+            <select id="exchange">
+                <option value="NSE">NSE</option>
+                <option value="BSE">BSE</option>
+            </select>
+
+            <label for="selectedStock">Select Stock</label>
+
+            <select id="selectedStock" onchange="selectStock(this.value)">
+
+                <option value="RELIANCE">RELIANCE</option>
+                <option value="TCS">TCS</option>
+                <option value="INFY">INFY</option>
+                <option value="HDFCBANK">HDFCBANK</option>
+                <option value="ICICIBANK">ICICIBANK</option>
+
+            </select>
+
+            <h3>Current Price</h3>
+
+            <h2 id="selectedPrice">₹0.00</h2>
+
+            <label for="orderType">Order Type</label>
+
+            <select id="orderType" onchange="updateOrderTypeDisplay()">
+
+                <option value="MARKET">Market Order</option>
+                <option value="LIMIT">Limit Order</option>
+
+            </select>
+
+            <div id="limitPriceBox" style="display:none;">
+
+                <label for="limitPrice">Limit Price</label>
+
+                <input
+                    type="number"
+                    id="limitPrice"
+                    placeholder="Enter limit price"
+                    min="0.01"
+                    step="0.01"
+                >
+
+            </div>
+
+            <label for="quantity">Quantity</label>
+
+            <input
+                type="number"
+                id="quantity"
+                min="1"
+                step="1"
+                placeholder="Enter quantity"
+            >
+
+            <div class="trade-buttons">
+
+                <button type="button" onclick="buyStock()">
+                    BUY
+                </button>
+
+                <button type="button" onclick="sellStock()">
+                    SELL
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- ORDER CONFIRMATION -->
+
+        <div id="orderConfirmation"
+             class="stock-card"
+             style="display:none;">
+
+            <h3>Confirm Order</h3>
+
+            <p id="confirmationDetails"></p>
+
+            <button onclick="executeOrder()">
+                CONFIRM ORDER
+            </button>
+
+            <button onclick="cancelOrder()">
+                CANCEL
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= PORTFOLIO ================= -->
+
+    <section id="portfolioSection" class="section" style="display:none;">
+
+        <h2>My Portfolio</h2>
+
+        <div class="dashboard-grid">
+
+            <div class="stock-card">
+                <h3>Total Investment</h3>
+                <h2 id="portfolioInvestment">₹0.00</h2>
+            </div>
+
+            <div class="stock-card">
+                <h3>Current Value</h3>
+                <h2 id="portfolioValue">₹0.00</h2>
+            </div>
+
+        </div>
+
+        <div id="portfolio"></div>
+
+
+        <!-- EXIT POSITION PANEL -->
+
+        <div id="exitPositionBox"
+             class="stock-card"
+             style="display:none;">
+
+            <h3>Exit Position</h3>
+
+            <p>
+                Stock:
+                <strong id="exitStockName"></strong>
+            </p>
+
+            <p>
+                Available Quantity:
+                <strong id="exitStockQuantity"></strong>
+            </p>
+
+            <p>
+                Simulated Exit Price:
+                <strong id="exitStockPrice"></strong>
+            </p>
+
+            <label for="exitQuantity">Exit Quantity</label>
+
+            <input
+                type="number"
+                id="exitQuantity"
+                min="1"
+                step="1"
+                placeholder="Enter quantity"
+            >
+
+            <div class="trade-buttons">
+
+                <button type="button" onclick="setFullExit()">
+                    EXIT ALL
+                </button>
+
+                <button type="button" onclick="setPartialExit()">
+                    EXIT HALF
+                </button>
+
+            </div>
+
+            <button type="button" onclick="confirmExitPosition()">
+                CONFIRM EXIT
+            </button>
+
+            <button type="button" onclick="closeExitPosition()">
+                CANCEL
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= WATCHLIST ================= -->
+
+    <section id="watchlistSection" class="section" style="display:none;">
+
+        <h2>My Watchlist</h2>
+
+        <div id="watchlist"></div>
+
+    </section>
+
+
+    <!-- ================= OPEN ORDERS ================= -->
+
+    <section id="openOrdersSection" class="section" style="display:none;">
+
+        <h2>Open Orders</h2>
+
+        <div class="stock-card">
+
+            <h3>Pending Orders</h3>
+
+            <div id="pendingOrders">
+                <p>No pending orders.</p>
+            </div>
+
+        </div>
+
+        <div class="stock-card">
+
+            <h3>Order Status</h3>
+
+            <div id="orderStatus">
+                <p>Your order activity will appear here.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= ORDER HISTORY ================= -->
+
+    <section id="orders" class="section" style="display:none;">
+
+        <h2>Order History</h2>
+
+        <div id="orderHistory"></div>
+
+    </section>
+
+
+    <!-- ================= ANALYTICS ================= -->
+
+    <section id="analytics" class="section" style="display:none;">
+
+        <h2>Analytics</h2>
+
+        <div class="dashboard-grid">
+
+            <div class="stock-card">
+
+                <h3>Total Investment</h3>
+
+                <h2 id="analyticsInvestment">₹0.00</h2>
+
+            </div>
+
+            <div class="stock-card">
+
+                <h3>Available Balance</h3>
+
+                <h2 id="analyticsBalance">₹0.00</h2>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= MOBILE NAVIGATION ================= -->
+
+    <nav id="mobileNav" class="mobile-nav">
+
+        <button onclick="showSection('home')">
+            <span>Home</span>
+        </button>
+
+        <button onclick="showSection('marketWatchSection')">
+            <span>Market</span>
+        </button>
+
+        <button onclick="showSection('chartSection')">
+            <span>Charts</span>
+        </button>
+
+        <button onclick="showSection('trading')">
+            <span>Trade</span>
+        </button>
+
+        <button onclick="showSection('portfolioSection')">
+            <span>Portfolio</span>
+        </button>
+
+        <button onclick="showSection('openOrdersSection')">
+            <span>Open Orders</span>
+        </button>
+
+        <button onclick="showSection('orders')">
+            <span>History</span>
+        </button>
+
+    </nav>
+
+</div>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script src="script.js"></script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js').catch((error) => {
+      console.error('Service worker registration failed:', error);
+    });
+  });
+}
+</script>
+</body>
+</html>
