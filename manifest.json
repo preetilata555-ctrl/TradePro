@@ -11,14 +11,14 @@
   "theme_color": "#101827",
   "icons": [
     {
-      "src": "https://preetilata555-ctrl.github.io/TradePro/icons/icon-192.png",
+      "src": "https://preetilata555-ctrl.github.io/TradePro/icon-512.png",
       "type": "image/png",
       "isSquare": false,
       "isPng": true,
       "isWebp": false,
       "isJpg": false,
       "width": 0,
-      "is512x512": false,
+      "is512x512": true,
       "is256x256": false,
       "is192x192": false
     }
