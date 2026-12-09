@@ -1,10 +1,10 @@
 {
-  "id": "./",
+  "id": "/TradePro/",
   "name": "TradePro - Paper Trading",
   "short_name": "TradePro",
   "description": "A simulated paper trading practice app. No real trades are placed.",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "/TradePro/",
+  "scope": "/TradePro/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#101827",
@@ -22,5 +22,10 @@
       "type": "image/png",
       "purpose": "any"
     }
-  ]
+  ],
+  "categories": [
+    "finance"
+  ],
+  "dir": "ltr",
+  "lang": "en"
 }
